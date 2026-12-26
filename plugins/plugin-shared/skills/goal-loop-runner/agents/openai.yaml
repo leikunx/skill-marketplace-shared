@@ -1,5 +1,5 @@
 interface:
-  display_name: "Goal Loop Runner"
+  display_name: "goal-loop-runner"
   short_description: "Same-chat goals with native automatic continuation"
   default_prompt: "Use $goal-loop-runner to advance this goal in the current chat with native automatic continuation and host defaults, without a separate continuation agent or terminal; preserve requirements, recovery state and separately authorized validation rules, and verify the outcome."
 

@@ -1,5 +1,5 @@
 interface:
-  display_name: "Codex Scheduled Follow-ups"
+  display_name: "codex-scheduled-followups"
   short_description: "Native continuation and scheduling in the same chat"
   default_prompt: "Use $codex-scheduled-followups with $goal-loop-runner to continue in this chat using native Goal defaults or a verified same-chat schedule, without a separate continuation agent or terminal; preserve separately authorized validation rules."
 

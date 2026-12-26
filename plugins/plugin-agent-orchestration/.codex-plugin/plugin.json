@@ -1,6 +1,6 @@
 {
   "name": "plugin-agent-orchestration",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "English and Simplified Chinese knowledge of Orca and Multica agent orchestration, execution, completion, and recovery.",
   "author": {
     "name": "Kun Lei"

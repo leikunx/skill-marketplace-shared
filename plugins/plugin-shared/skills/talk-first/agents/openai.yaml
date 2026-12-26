@@ -1,5 +1,5 @@
 interface:
-  display_name: "Talk First"
+  display_name: "talk-first"
 
 policy:
   allow_implicit_invocation: false

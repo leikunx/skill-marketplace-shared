@@ -1,2 +1,5 @@
+interface:
+  display_name: "knowledge-orca-orchestration"
+
 policy:
   allow_implicit_invocation: false
