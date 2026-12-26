@@ -13,6 +13,8 @@ plugins/plugin-shared/
   skills/
     goal-loop-runner/
     codex-scheduled-followups/
+    talk-first/
+    ego-browser/
 plugins/plugin-agent-orchestration/
   .codex-plugin/plugin.json
   skills/
@@ -27,6 +29,14 @@ plugins/plugin-agent-orchestration/
 - [talk-first](plugins/plugin-shared/skills/talk-first/SKILL.md): discuss the solution and its details until the user explicitly asks to begin implementation. Invoke as `$plugin-shared:talk-first`; implicit invocation is disabled.
 
 Invoke them as `$plugin-shared:goal-loop-runner` and `$plugin-shared:codex-scheduled-followups`. These runners and scheduled-followup guidance require explicit invocation. Loading a skill does not activate a schedule.
+
+### Browser automation
+
+Codex can select [ego-browser](plugins/plugin-shared/skills/ego-browser/SKILL.md) automatically for web tasks. You can also ask explicitly, for example `$plugin-shared:ego-browser Open example.com and report the page title.`
+
+The plugin supplies the skill. Each Mac or Windows PC needs its own [ego lite installation](plugins/plugin-shared/skills/ego-browser/references/install.md) and first-run setup. The skill uses the local SDK, so the normal workflow needs no MCP server. You can take over a task Space to sign in and then return control to the agent. Marketplace updates do not transfer browser profiles or logins.
+
+The skill adapts [CitroLabs’ upstream files](https://github.com/citrolabs/ego-lite/tree/80ada7a1203cc4e5a52b5f9b4485dffd1f1fc2d9/skills/ego-browser) under the [MIT license](plugins/plugin-shared/skills/ego-browser/LICENSE). The browser is distributed separately.
 
 ## Agent orchestration knowledge
 
