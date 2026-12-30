@@ -66,7 +66,7 @@ Before claiming automatic follow-up is working:
 
 For repeated external actions, retain the last inspected revision/message, sent-message identifiers, and timestamps. Prevent overlapping jobs against the same mutable target with a lease and bounded runtime. Only notify again for new information or an appropriate reminder interval. A pending human review normally ends the current job as waiting; a separately authorized schedule can inspect it again until its stop condition. Preserve the host's goal-blocking rules rather than treating repeated polling as completed progress.
 
-For local browser workflows, verify the scheduler-launched run can connect to the intended Playwright Extension instance and authenticated profile. Keep the required browser session available. Native cloud scheduling or a CLI login does not establish access to a local Teams/Outlook browser session. Follow the user's browser-tool choice and verify recipients before sending messages.
+For browser tests and automation, prefer `$ego-browser` unless the user specifies another tool. Start with `ego-browser skill` when using it. Verify that an actual automatic run can reach the intended page and verify the signed-in account when required. Keep the required session available. Cloud scheduling and CLI login alone cannot prove local browser access. Verify recipients before sending messages.
 
 On success, verify the final state, perform any already-authorized notification once, and
 complete the goal or disable the native schedule as appropriate. Respect the host's stop,

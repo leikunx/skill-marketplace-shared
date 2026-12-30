@@ -1,5 +1,10 @@
 # Evolution Log
 
+## 2026-12-31 Prefer ego-browser for browser tests
+
+- The user chose `$ego-browser` as the default. Apply that choice to Goal browser work, unattended handoffs and scheduled follow-ups in plugin-shared 0.1.32. Preserve explicit tool choices and live account checks.
+- Verified both links to the browser guide and the scheduled workflow in ego lite. Revisit the affected instructions if the installed browser skill changes its entry point or recovery procedure.
+
 ## 2026-12-31 Simplify goal instructions and keep recovery checks
 
 - Repeated setup guidance and fixed planning defaults prompted a user-approved revision.

@@ -42,7 +42,7 @@ Prefer one independently checked implementation. Compare alternatives when reque
 Read each relevant procedure before acting.
 
 - [Scheduling](references/scheduling.md) for later checks, recurrence or windows, including at contract and handoff.
-- [Browser and account actions](references/browser-automation.md).
+- [Browser tests, automation and account checks](references/browser-automation.md) with `$ego-browser` by default.
 - [Starting or recovering owned processes](references/managed-processes.md).
 - [Work IQ messages](references/company-workiq-messages.md) only for company Teams work.
 

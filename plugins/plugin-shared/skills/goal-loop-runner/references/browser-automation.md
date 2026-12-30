@@ -1,15 +1,13 @@
-# Browser Automation and Account Selection
+# Browser testing and account selection
 
-Read before the initial browser action or selection of an authenticated browser instance.
+Prefer `$ego-browser` for browser tests, browsing and automation. Honor an explicit user choice of tool and keep existing project test suites. Record any requested alternative in goal state.
 
-For browser automation, first check Playwright Extension MCP availability. When available, use it for the initial browser action and collect evidence. Use another mechanism only at the user's explicit request, when the extension is unavailable or disconnected, or for an unsupported capability; first record the reason in goal state.
+With ego lite, run `ego-browser skill` first and follow the installed guide for `ego-browser nodejs`, task space reuse and cleanup. If the CLI is blocked, follow the skill's `references/mcp.md` for ego-browser MCP. Never silently switch tools. Collect fresh page evidence.
 
-This browser-only preference does not require browser tools for other work or override authorization or safety boundaries.
+## Account checks
 
-### Multiple browser profiles and accounts
+Inspect or select a browser profile only when the user names it. Use task context and established project mappings to identify the expected account and organization. Before account-sensitive actions or external writes, verify the live identity and tenant with a read-only check. Record the selected browser, expected identity and verification evidence in goal state.
 
-Separate Playwright Extension MCP instances may use different authenticated profiles. Honor an explicit instance choice; otherwise use task account/organization context and user-established mappings in project memory or `AGENTS.md`. Use the project default only without profile-specific context. Tool names do not prove identity; instances need not share sessions.
+If the identity is uncertain or wrong, resolve it within existing permissions or ask the user when needed. Never substitute an account or transfer credentials. Verify Git, CLI and API authentication separately.
 
-Before an account-sensitive action or external write, verify the live signed-in account and relevant organization or tenant through a read-only check in the selected instance. Record the selected instance, expected identity, and verification evidence in goal state. A remembered mapping is a routing hint, not proof of current authentication. If identity is wrong or uncertain, inspect or recover the intended session; ask only when the target identity cannot be determined from existing context and evidence. A disconnected or signed-out instance does not justify silently substituting another identity, transferring credentials, or changing authorization boundaries. Verify non-browser tool authentication separately when needed; browser sign-in does not establish Git, CLI, or API identity.
-
-Keep exact instance/profile/account mappings in project memory, updating them when the user changes them; keep task observations in goal state. Shared guidance must remain general, without local account names, tenant identifiers, or machine-specific mappings.
+Keep user-confirmed mappings in project memory and update them when the user changes them. Keep local profile, account and tenant details out of shared guidance.
