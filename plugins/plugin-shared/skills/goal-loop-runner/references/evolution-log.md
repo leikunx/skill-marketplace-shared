@@ -1,5 +1,13 @@
 # Evolution Log
 
+## 2026-12-31 Simplify goal instructions and keep recovery checks
+
+- Repeated setup guidance and fixed planning defaults prompted a user-approved revision.
+- Consolidate the entry point, recovery protocol and state template. Let the agent choose when to condense the working view and how many alternatives to compare. Keep the full requirements ledger, authorization boundaries and completion audit.
+- An inconclusive lookup after a timeout requires reconciliation. Retry only after confirmed termination without effect or guaranteed safe replay with the same idempotency key.
+- With `o200k_base`, the four setup files went from 5,334 to 2,916 tokens. Paired simulations covered inspection, setup, recovery and timing. A follow-up checked a pending write. Live completion rates remain unmeasured.
+- Scope is `goal-loop-runner` in plugin-shared 0.1.31. Restore affected guidance if requirements, recovery evidence or stopping conditions are lost. Preserve task records and revalidate.
+
 ## 2026-11-05: Keep local goal folders in the opened workspace
 
 - Trigger/evidence: the user explicitly requested that goal folders live under

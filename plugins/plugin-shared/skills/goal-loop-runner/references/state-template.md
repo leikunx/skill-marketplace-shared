@@ -1,167 +1,45 @@
-# Goal Loop State
+# Goal loop state
+
+Fill applicable fields only. Use IDs and exact references for details already in the ledger or a linked record.
 
 ## Recovery entry
 
-- Goal identity / conversation or job identity when available:
-- Last complete checkpoint revision / timestamp and timezone:
-- Supporting-record paths / revisions (inline unless separate files are useful):
-- Last recovery / observed drift / unresolved record gaps:
-
-Keep this entry discoverable through the goal handoff or caller's task metadata. Use
-exact paths; do not infer the active goal from the newest folder. Populate applicable
-fields only. Keep secret values out of all records.
+- Goal and conversation or job identity, opened workspace, exact state path
+- Checkpoint revision, timestamp and zone, supporting paths and revisions
+- Last recovery, observed drift, gaps and outstanding questions
 
 ## Contract
 
-- Objective:
-- Done condition:
-- Gate:
-- State path:
-- Requirements-ledger path:
-- Limits and approval boundaries:
+- Outcome and done condition, verification and objective gate
+- Constraints, authority, approvals and user limits on attempts, time, cost and tokens
+- Next experiment, stop condition, minimum unblock and evidence
+- Review decision (`proceed`, `proceed with stated assumptions` or `clarification required`)
 
-## User requirements checkpoint
+## Requirements checkpoint
 
-- Ledger revision / last reconciled user message or turn:
-- Capture coverage (complete for available history / incomplete, with gap):
-- Binding requirement IDs / unresolved IDs:
-- Latest amendment IDs and affected requirements:
-- Assumptions or open questions affecting acceptance or authority:
-- Last full-ledger read / post-compaction recovery:
-- Last completion audit revision / verified and unmet IDs:
+- Ledger path, revision, message cursor, coverage gaps, last full read and audit
+- Binding, unresolved and changed IDs, amendment links, assumptions and pending decisions
 
-Keep requirement text, source references, change history, and per-requirement evidence in
-the separate ledger. This checkpoint is an index, not a replacement for that record.
+## Decisions, artifacts and evidence
 
-## Workspace and artifacts
-
-- Repository / remote and authorized target:
-- Exact working directory / worktree / branch when applicable:
-- Starting baseline / currently observed revision:
-- Uncommitted work / durable diff or artifact reference:
-- Pre-existing or unrelated user work to preserve:
-
-| Artifact ID | Requirement IDs | Exact location / revision | Applicable stage / evidence IDs |
-| --- | --- | --- | --- |
-
-Stages may include implemented, verified, published, and deployed. Record only stages
-that apply; never infer a later stage from an earlier one.
-
-## Effective decisions
-
-| Decision ID | Choice and concise rationale | Source / provenance | Requirement IDs | Reconsideration condition / status |
-| --- | --- | --- | --- | --- |
-
-Distinguish user decisions from authorized agent implementation choices and hypotheses.
-Retain supersession links. When detailed history moves to a separate record, retain
-all effective decisions or their precise retrieval references here.
-
-## Evidence index
-
-| Evidence ID | Requirement / artifact IDs | Command or source / environment | Observed result / time | Tested revision and scope | Durable reference / freshness |
-| --- | --- | --- | --- | --- | --- |
-
-Preserve failures and untested scope. Mark evidence invalidated by relevant changes;
-compaction alone does not invalidate evidence or require rerunning passing checks.
-
-## Failed approaches and retry conditions
-
-| Attempt ID | Requirement IDs | Action / working directory | Observed error / evidence | Conclusion or hypothesis | Condition for a materially different retry |
-| --- | --- | --- | --- | --- | --- |
-
-Keep unsupported diagnoses provisional. Retain the retry condition when archiving detail.
-
-## External operations (when applicable)
-
-| Operation ID | Requirement IDs | Authorized action / exact target | Stage | Remote ID or supported idempotency key / reconciliation check | Outcome / evidence |
-| --- | --- | --- | --- | --- | --- |
-
-Stages: prepared, in_flight, uncertain, confirmed, failed. Persist in_flight before
-dispatch; interruption leaves an outcome to reconcile. Confirm actual target state
-before retrying uncertain writes. A recorded intent or successful tool exit is not proof
-that the requested final state exists.
-
-## Runtime and execution context (when applicable)
-
-- Required commands / working directories / relevant configuration references:
-- Owned processes / session handles / start times / ports or readiness checks:
-- Log paths / cleanup or handoff owner:
-- Browser or tool instance / expected identity / last verification evidence:
-- External resources / stable IDs / ownership:
-- Blocking prerequisite / minimum unblocking action / pending question source:
-
-Recheck live readiness and identity when the next action depends on them. Store only
-protected credential references; retain no raw credentials or unnecessary account data.
-
-## Prior-goal learning
-
-- Memory service readiness / MCP or bundled-client evidence:
-- Registered project ID / this goal ID / evolution.json revision:
-- Retrieval query / excluded current goal:
-- Selected 3–5 distinct prior goal IDs and source revisions:
-- Per-lesson applicability and decision (apply / reject / test-next):
-- Evidence freshness and current verification gate:
-- Shortfall or unavailable prerequisite, when fewer than three are relevant:
-- Reuse outcomes and next validation / promotion decision:
+- Workspace and target, cwd, worktree, branch, baseline and current revision, prior user changes and uncommitted diff
+- Artifact ID, requirement IDs, exact location, revision, stage and evidence IDs
+- Decision ID, affected IDs, choice, rationale, source and agent or user provenance, rejected alternatives that matter, supersession and reconsideration condition
+- Evidence ID, affected IDs, check or URL, environment, result and time, tested revision and scope, untested parts, durable reference and invalidation conditions
+- Failure ID, affected IDs, attempt and cwd, observed error, proven exclusions, hypothesis and retry condition
 
 ## Current round packet
 
-- Contract version:
-- Requirements-ledger revision / capture cursor:
-- Requirement IDs targeted this round:
-- All unresolved binding requirement IDs:
-- Exact workspace / target revision:
-- Relevant effective decision IDs:
-- Unresolved external operation IDs:
-- Accepted checkpoint:
-- Evidence supporting checkpoint:
-- In progress:
-- Untrusted/rejected:
-- Remaining work:
-- Blockers:
-- Authoritative user amendments:
-- Next bounded action:
-- Dependencies / expected observable result / verification command or gate:
-- Remaining user-specified limits / deadline checked at recovery:
+- Contract and ledger revisions, targeted and unresolved IDs, relevant decisions and amendments
+- Accepted checkpoint and evidence, in progress, untrusted or rejected, remaining work, blockers and unresolved operations
+- Next action, dependencies, expected result, gate and remaining limits
+- Iteration log per cycle with IDs, action, observed gate result and next decision
+- Final audit revision and cursor, objective evidence, verified and unmet IDs, linked dispositions and completion decision
 
-## Scheduled follow-ups / unattended window (when applicable)
+## When applicable
 
-- Window start/end/timezone or stop condition:
-- Scheduling mechanism / execution environment:
-- Shared state and requirements-ledger paths:
-- Scheduler command or definition:
-- Scheduler id / current job id:
-- Scheduler enabled state / next run:
-- Last actual scheduled run / verification evidence:
-- Current job outcome (progress, waiting, failed, complete):
-- Cadence / maximum jobs:
-- Per-job timeout:
-- Active round lease / expiry:
-- Stale-claim recovery evidence:
-- Owned processes / readiness / log paths:
-- Cleanup or handoff owner:
-- Last inspected target revision / message:
-- Sent notification identifiers / completion notification evidence:
-- Schedule shutdown condition / verified shutdown:
-
-## Iteration log
-
-| Cycle | Requirement IDs | Action | Gate and result | Decision |
-| --- | --- | --- | --- | --- |
-
-## Final requirements audit summary
-
-- Complete ledger re-read at revision / capture cursor:
-- Original objective gate and fresh evidence:
-- Binding requirements verified / unmet, with ledger evidence links:
-- Superseded, withdrawn, or user-deferred IDs and user-source links:
-- Completion allowed / remaining action or boundary:
-
-## Candidate comparison
-
-| Candidate | Required-gate result | Rubric score | Decision and evidence |
-| --- | --- | --- | --- |
-
-## Durable lessons
-
--
+- Operations by ID and requirement, authorization, action, target, stage (prepared, in_flight, uncertain, confirmed, failed), remote ID or idempotency key, reconciliation check and result
+- Runtime owners, handles, commands, cwd, configuration references, start times, ports, logs, readiness, account or browser identity checks, resource IDs and cleanup owner
+- Follow-ups per [scheduling](scheduling.md) with window, timezone, stop condition, mechanism, environment, thread and Goal status, observed run evidence, job limits, timeout, lease and stale recovery, last inspected revision, notification IDs and cleanup owner. For an actual schedule include definition, schedule and job IDs, cadence, enabled state, next run and verified shutdown
+- Alternatives, rubric scores, pass evidence and selection
+- Candidate lessons, reuse evidence and promotion decision. For separately authorized prior-goal retrieval, record memory readiness, project and goal IDs, evolution revision, query excluding this goal, 3–5 distinct prior goal IDs and source revisions or shortfall, applicability, evidence freshness, decision and next check
